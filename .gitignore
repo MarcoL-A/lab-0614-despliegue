@@ -1,25 +1,5 @@
-cat << 'EOF' > .gitignore
 node_modules/
 npm-debug.log
 nginx/certs/*.key
 logs/nginx/*.log
 .DS_Store
-EOF
-
-cat << 'EOF' > generar-certificado.sh
-#!/bin/bash
-mkdir -p nginx/certs
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-  -keyout nginx/certs/app.daw.local.key \
-  -out nginx/certs/app.daw.local.crt \
-  -subj "/CN=app.daw.local/O=DAW/OU=DAW0614" \
-  -addext "subjectAltName=DNS:app.daw.local,DNS:localhost,IP:127.0.0.1"
-EOF
-
-chmod +x generar-certificado.sh
-touch nginx/certs/.gitkeep logs/nginx/.gitkeep
-./generar-certificado.sh
-
-git add .gitignore generar-certificado.sh nginx/certs/.gitkeep logs/nginx/.gitkeep nginx/certs/app.daw.local.crt
-git commit -m "chore: estructura inicial, gitignore y certificado TLS"
-git push -u origin main
