@@ -1,4 +1,4 @@
-# Explicación Técnica de la Arquitectura Desplegada (DAW 0614)
+# Explicación Técnica de la Arquitectura Desplegada
 
 ## 1. Arquitectura en Dos Capas
 El proyecto implementa una infraestructura desacoplada mediante **Docker Compose** dividida en dos contenedores independientes para evitar que la lógica de negocio quede expuesta directamente a internet:
